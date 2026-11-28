@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Countdown</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Ambient pastel background washes -->
+    <div class="ambient-canvas" aria-hidden="true">
+      <div class="glow glow-lavender"></div>
+      <div class="glow glow-rose"></div>
+      <div class="glow glow-peach"></div>
+      <div class="glow glow-center"></div>
+
+      <!-- Delicate floating floral & sparkle accents -->
+      <div class="floating-elements">
+        <span class="motif motif-sparkle pos-1">✧</span>
+        <span class="motif motif-heart pos-2">♡</span>
+        <span class="motif motif-petal pos-3">❀</span>
+        <span class="motif motif-star pos-4">✦</span>
+        <span class="motif motif-heart pos-5">♡</span>
+        <span class="motif motif-sparkle pos-6">✧</span>
+        <span class="motif motif-petal pos-7">❀</span>
+        <span class="motif motif-star pos-8">✦</span>
+
+        <!-- Minimal botanical flower line-art accents -->
+        <svg class="floral-svg floral-top-left" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M60 22C64 36 72 44 86 48C72 52 64 60 60 74C56 60 48 52 34 48C48 44 56 36 60 22Z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="60" cy="48" r="4" fill="currentColor" fill-opacity="0.35" />
+          <path
+            d="M60 74C60 88 55 98 46 108"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+          <path
+            d="M57 88C49 86 43 81 40 75C47 76 53 81 57 88Z"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <svg class="floral-svg floral-bottom-right" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M62 28C70 39 82 43 92 40C86 52 88 64 96 72C84 72 74 78 70 88C62 78 50 76 38 80C44 68 42 56 34 46C46 46 56 40 62 28Z"
+            stroke="currentColor"
+            stroke-width="1.15"
+            stroke-linejoin="round"
+          />
+          <circle cx="64" cy="58" r="4.5" fill="currentColor" fill-opacity="0.3" />
+        </svg>
+      </div>
+    </div>
+
+    <main class="stage">
+      <!-- Four Pastel Countdown Cards -->
+      <section class="countdown-grid" id="countdown-grid" aria-label="Countdown timer">
+        <div class="countdown-card card-days">
+          <span class="countdown-value" id="days">00</span>
+          <span class="countdown-label">DAYS</span>
+        </div>
+
+        <div class="countdown-card card-hours">
+          <span class="countdown-value" id="hours">00</span>
+          <span class="countdown-label">HOURS</span>
+        </div>
+
+        <div class="countdown-card card-minutes">
+          <span class="countdown-value" id="minutes">00</span>
+          <span class="countdown-label">MINUTES</span>
+        </div>
+
+        <div class="countdown-card card-seconds">
+          <span class="countdown-value" id="seconds">00</span>
+          <span class="countdown-label">SECONDS</span>
+        </div>
+      </section>
+
+      <!-- Completion Floral Visual (Shown only when countdown reaches 0) -->
+      <section class="celebration-view" id="celebration-view" hidden aria-live="polite">
+        <div class="floral-emblem" aria-hidden="true">
+          <svg class="blossom-illustration" viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M80 62C80 42 93 26 80 14C67 26 80 42 80 62Z"
+              fill="#F7D6D8"
+              fill-opacity="0.72"
+              stroke="#D88B92"
+              stroke-width="1.2"
+            />
+            <path
+              d="M80 62C99 54 118 60 126 46C110 40 93 49 80 62Z"
+              fill="#E8E3F5"
+              fill-opacity="0.82"
+              stroke="#B5A8D1"
+              stroke-width="1.2"
+            />
+            <path
+              d="M80 62C61 54 42 60 34 46C50 40 67 49 80 62Z"
+              fill="#E8E3F5"
+              fill-opacity="0.82"
+              stroke="#B5A8D1"
+              stroke-width="1.2"
+            />
+            <path
+              d="M80 62C96 74 114 82 114 98C98 94 86 78 80 62Z"
+              fill="#FFDBC9"
+              fill-opacity="0.75"
+              stroke="#DDA789"
+              stroke-width="1.2"
+            />
+            <path
+              d="M80 62C64 74 46 82 46 98C62 94 74 78 80 62Z"
+              fill="#FFDBC9"
+              fill-opacity="0.75"
+              stroke="#DDA789"
+              stroke-width="1.2"
+            />
+            <circle cx="80" cy="62" r="7" fill="#FFF9F5" stroke="#D88B92" stroke-width="1.4" />
+            <circle cx="80" cy="62" r="2.5" fill="#D88B92" />
+            <path
+              d="M28 74C24 72 22 68 23 64M132 74C136 72 138 68 137 64"
+              stroke="#D88B92"
+              stroke-opacity="0.45"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <p class="celebration-text">IT'S TIME! ♡</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

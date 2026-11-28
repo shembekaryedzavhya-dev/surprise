@@ -1,0 +1,486 @@
+:root {
+  --bg-ivory: #fff9f5;
+  --rosewood: #d88b92;
+  --rosewood-deep: #b96d75;
+  --petal-pink: #f7d6d8;
+  --lavender: #e8e3f5;
+  --lavender-muted: #8b7fa8;
+  --peach: #dda789;
+  --peach-soft: #ffdbc9;
+  --taupe: #7a6b6e;
+  --ink-soft: #3a2e30;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg-ivory);
+  color: var(--taupe);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(1.5rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+}
+
+/* ==========================================================================
+   Ambient Pastel Background & Delicate Floating Elements
+   ========================================================================== */
+
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(232, 227, 245, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 84% 26%, rgba(247, 214, 216, 0.52) 0%, transparent 46%),
+    radial-gradient(circle at 52% 84%, rgba(221, 167, 137, 0.28) 0%, transparent 50%),
+    var(--bg-ivory);
+}
+
+.glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.55;
+  will-change: transform, opacity;
+  animation: breathe 14s ease-in-out infinite alternate;
+}
+
+.glow-lavender {
+  top: -10%;
+  left: -8%;
+  width: clamp(18rem, 36vw, 34rem);
+  height: clamp(18rem, 36vw, 34rem);
+  background: radial-gradient(circle, rgba(232, 227, 245, 0.9) 0%, rgba(232, 227, 245, 0) 70%);
+}
+
+.glow-rose {
+  top: 22%;
+  right: -10%;
+  width: clamp(20rem, 40vw, 36rem);
+  height: clamp(20rem, 40vw, 36rem);
+  background: radial-gradient(circle, rgba(247, 214, 216, 0.85) 0%, rgba(247, 214, 216, 0) 70%);
+  animation-delay: -5s;
+}
+
+.glow-peach {
+  bottom: -14%;
+  left: 22%;
+  width: clamp(18rem, 38vw, 34rem);
+  height: clamp(18rem, 38vw, 34rem);
+  background: radial-gradient(circle, rgba(221, 167, 137, 0.42) 0%, rgba(221, 167, 137, 0) 72%);
+  animation-delay: -9s;
+}
+
+.glow-center {
+  top: 50%;
+  left: 50%;
+  width: clamp(22rem, 52vw, 46rem);
+  height: clamp(16rem, 34vw, 28rem);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 249, 245, 0) 75%);
+  animation: none;
+  opacity: 0.8;
+}
+
+.floating-elements {
+  position: absolute;
+  inset: 0;
+}
+
+.motif {
+  position: absolute;
+  user-select: none;
+  line-height: 1;
+  opacity: 0.3;
+  will-change: transform, opacity;
+  animation: gentleFloat 9s ease-in-out infinite;
+}
+
+.motif-sparkle {
+  color: var(--rosewood);
+  font-size: 0.9rem;
+}
+
+.motif-heart {
+  color: var(--lavender-muted);
+  font-size: 0.95rem;
+}
+
+.motif-petal {
+  color: var(--peach);
+  font-size: 1.05rem;
+}
+
+.motif-star {
+  color: var(--rosewood);
+  font-size: 0.75rem;
+}
+
+.pos-1 {
+  top: 14%;
+  left: 12%;
+  animation-duration: 9.5s;
+}
+
+.pos-2 {
+  top: 19%;
+  right: 16%;
+  animation-duration: 11s;
+  animation-delay: -3s;
+}
+
+.pos-3 {
+  top: 68%;
+  left: 10%;
+  animation-duration: 12s;
+  animation-delay: -5s;
+}
+
+.pos-4 {
+  top: 32%;
+  left: 24%;
+  animation-duration: 10s;
+  animation-delay: -2s;
+}
+
+.pos-5 {
+  bottom: 18%;
+  right: 14%;
+  animation-duration: 10.5s;
+  animation-delay: -7s;
+}
+
+.pos-6 {
+  bottom: 24%;
+  left: 26%;
+  animation-duration: 11.5s;
+  animation-delay: -4s;
+}
+
+.pos-7 {
+  top: 16%;
+  left: 58%;
+  animation-duration: 13s;
+  animation-delay: -6s;
+}
+
+.pos-8 {
+  bottom: 15%;
+  right: 32%;
+  animation-duration: 9.8s;
+  animation-delay: -1.5s;
+}
+
+.floral-svg {
+  position: absolute;
+  width: clamp(5.5rem, 11vw, 9rem);
+  height: clamp(5.5rem, 11vw, 9rem);
+  opacity: 0.22;
+  animation: gentleSway 14s ease-in-out infinite;
+}
+
+.floral-top-left {
+  top: 5%;
+  left: 4%;
+  color: var(--rosewood);
+}
+
+.floral-bottom-right {
+  bottom: 5%;
+  right: 4%;
+  color: var(--lavender-muted);
+  animation-delay: -7s;
+}
+
+/* ==========================================================================
+   Main Centered Stage
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 56rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Countdown Cards Grid
+   ========================================================================== */
+
+.countdown-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.countdown-grid[hidden] {
+  display: none;
+}
+
+.countdown-grid.is-fading {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.countdown-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1rem, 2vw, 1.5rem);
+  border-radius: 2rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(247, 214, 216, 0.72);
+  box-shadow:
+    0 14px 36px -12px rgba(216, 139, 146, 0.14),
+    0 6px 18px -6px rgba(139, 127, 168, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  user-select: none;
+}
+
+.countdown-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 42px -12px rgba(216, 139, 146, 0.2),
+    0 8px 22px -6px rgba(139, 127, 168, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Soft pastel card surfaces matching Stitch color story */
+.card-days {
+  background: linear-gradient(155deg, rgba(255, 244, 245, 0.88) 0%, rgba(252, 232, 233, 0.74) 100%);
+  border-color: rgba(247, 214, 216, 0.8);
+}
+
+.card-hours {
+  background: linear-gradient(155deg, rgba(246, 243, 252, 0.88) 0%, rgba(232, 227, 245, 0.72) 100%);
+  border-color: rgba(232, 227, 245, 0.9);
+}
+
+.card-minutes {
+  background: linear-gradient(155deg, rgba(255, 246, 239, 0.88) 0%, rgba(255, 226, 208, 0.68) 100%);
+  border-color: rgba(221, 167, 137, 0.45);
+}
+
+.card-seconds {
+  background: linear-gradient(155deg, rgba(255, 241, 243, 0.9) 0%, rgba(247, 214, 216, 0.74) 100%);
+  border-color: rgba(216, 139, 146, 0.48);
+}
+
+.countdown-value {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.card-seconds .countdown-value {
+  color: var(--rosewood-deep);
+}
+
+.countdown-label {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.6875rem, 1.1vw, 0.75rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.card-hours .countdown-label {
+  color: #6d6189;
+}
+
+.card-minutes .countdown-label {
+  color: #8a6049;
+}
+
+.card-seconds .countdown-label {
+  color: var(--rosewood-deep);
+}
+
+/* ==========================================================================
+   Zero-State Completion View ("IT'S TIME! ♡")
+   ========================================================================== */
+
+.celebration-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.celebration-view[hidden] {
+  display: none;
+}
+
+.celebration-view.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.floral-emblem {
+  width: clamp(7.5rem, 18vw, 10.5rem);
+  margin-bottom: 1.25rem;
+  filter: drop-shadow(0 10px 24px rgba(216, 139, 146, 0.16));
+  animation: gentleSway 8s ease-in-out infinite;
+}
+
+.blossom-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.celebration-text {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--rosewood);
+  text-shadow: 0 4px 20px rgba(216, 139, 146, 0.14);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes breathe {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(18px, -14px) scale(1.06);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+    opacity: 0.42;
+  }
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .stage {
+    max-width: 34rem;
+  }
+
+  .countdown-grid {
+    gap: 1rem;
+  }
+
+  .countdown-card {
+    border-radius: 1.65rem;
+    padding: 1.65rem 0.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .stage {
+    max-width: 24rem;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .countdown-card {
+    border-radius: 1.5rem;
+    padding: 1.85rem 1rem;
+  }
+
+  .countdown-value {
+    font-size: clamp(2.4rem, 11vw, 3rem);
+  }
+
+  .countdown-label {
+    margin-top: 0.6rem;
+    font-size: 0.7rem;
+  }
+
+  .floral-svg {
+    width: 4.75rem;
+    height: 4.75rem;
+    opacity: 0.18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .motif,
+  .floral-svg,
+  .floral-emblem {
+    animation: none;
+  }
+
+  .countdown-card,
+  .countdown-grid,
+  .celebration-view {
+    transition: none;
+  }
+}
